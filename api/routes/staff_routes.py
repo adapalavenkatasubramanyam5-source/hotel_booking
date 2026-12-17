@@ -1,0 +1,1 @@
+"""Staff routes placeholder."""

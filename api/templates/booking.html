@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Book {{room.name}} | Blissful Abodes{% endblock %}
+{% block content %}
+{% set guest = guest|default({}) %}
+<section class="page-hero"><div class="container"><span class="eyebrow">One step closer</span><h1>Book your stay.</h1><p>Enter the lead guest details to save your reservation.</p></div></section>
+<section class="content-page container detail-layout">
+  <div>
+    {% if booking_saved %}
+      <div class="booking-success" role="status">
+        <span class="eyebrow">Reservation saved</span><h2>Thank you, {{booking_saved.guest_name}}.</h2>
+        <p>Your booking is saved in your local booking history.</p>
+        <p><strong>Reference:</strong> {{booking_saved.reference}}</p>
+        <p><strong>Stay:</strong> {{booking_saved.check_in}} to {{booking_saved.check_out}} · {{booking_saved.guests}} persons · {{booking_saved.nights}} nights</p>
+        <p><strong>Estimated total:</strong> ₹{{'{:,}'.format(booking_saved.total)}}</p>
+        <p class="form-note" role="status">{{booking_saved.email_status}}</p>
+        {% if session.get('user_signed_in') and session.get('user_role') == 'guest' %}
+          <a class="btn btn-primary" href="{{url_for('guest_dashboard')}}">View booking history →</a>
+        {% else %}
+          <p>To view this booking later, sign in using the same mobile number: {{request.form.get('mobile','')}}</p>
+          <a class="btn btn-primary" href="{{url_for('login')}}">Sign in to view history →</a>
+        {% endif %}
+      </div>
+    {% else %}
+      <h2>Guest details</h2>
+      <p>Stay dates: <strong>{{stay.check_in}}</strong> to <strong>{{stay.check_out}}</strong>.</p>
+      <div class="booking-total"><span>Estimated total for {{stay.nights|default(0)}} nights</span><strong>₹{{'{:,}'.format(stay.total|default(0))}}</strong></div>
+      {% if error %}<p class="booking-error" role="alert">{{error}}</p>{% endif %}
+      <form method="post" data-guest-details>
+        <input type="hidden" name="check_in" value="{{stay.check_in}}">
+        <input type="hidden" name="check_out" value="{{stay.check_out}}">
+        <div class="form-group"><label for="booking-full-name">Full name</label><input class="form-control" id="booking-full-name" name="full_name" type="text" autocomplete="name" value="{{guest.full_name|default('')}}" required></div>
+        <div class="form-row"><div class="form-group"><label for="booking-age">Lead guest age</label><input class="form-control" id="booking-age" name="age" type="number" min="18" max="120" step="1" inputmode="numeric" value="{{guest.age|default('')}}" required></div><div class="form-group"><label for="booking-persons">Persons</label><select class="form-control" id="booking-persons" name="guests" required>{% for n in range(2,room.capacity + 1) %}<option value="{{n}}" {% if n|string == stay.guests|string %}selected{% endif %}>{{n}} persons</option>{% endfor %}</select></div></div>
+        <div class="form-group"><label for="booking-email">Email address</label><input class="form-control" id="booking-email" name="email" type="email" autocomplete="email" value="{{guest.email|default('')}}" required></div>
+        <div class="form-group"><label for="booking-mobile">Mobile number</label><input class="form-control" id="booking-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" value="{{guest.mobile|default('')}}" data-mobile-number required></div>
+        <div class="form-group"><label for="booking-address">Address</label><textarea class="form-control" id="booking-address" name="address" rows="3" autocomplete="street-address" required>{{guest.address|default('')}}</textarea></div>
+        <div class="form-group"><label for="booking-id-type">ID proof</label><select class="form-control" id="booking-id-type" name="id_type" data-id-type required><option value="" {% if not guest or not guest.id_type %}selected{% endif %} disabled>Choose Aadhaar or passport</option><option value="aadhaar" {% if guest and guest.id_type == 'aadhaar' %}selected{% endif %}>Aadhaar</option><option value="passport" {% if guest and guest.id_type == 'passport' %}selected{% endif %}>Passport</option></select></div>
+        <div class="form-group"><label for="booking-id-number">ID proof number</label><input class="form-control" id="booking-id-number" name="id_number" type="text" autocomplete="off" placeholder="Aadhaar or passport number" data-id-number required></div>
+        <p class="form-note">Your booking history saves the guest name, age, email, address, mobile number, persons, room, stay dates, and total. The Aadhaar/passport number is checked for this request and is not stored.</p>
+        <button class="btn btn-primary" type="submit">Confirm booking →</button>
+      </form>
+    {% endif %}
+  </div>
+  <aside class="booking-box"><img src="{{room.image}}" alt="{{room.name}}"><h2>{{room.name}}</h2><p>{{room.category_label}} · Up to {{room.capacity}} guests</p><strong class="price">₹{{'{:,}'.format(room.price)}} <small>/ night</small></strong></aside>
+</section>
+{% endblock %}

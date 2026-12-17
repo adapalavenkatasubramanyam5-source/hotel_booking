@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Our Stays | Blissful Abodes{% endblock %}{% block content %}
+<section class="page-hero rooms-hero"><video class="rooms-hero-video" autoplay muted loop playsinline preload="metadata" poster="/static/images/room-101-view.jpg" aria-hidden="true" tabindex="-1"><source src="https://videos.pexels.com/video-files/2169880/2169880-uhd_2560_1440_30fps.mp4" type="video/mp4"></video><div class="container"><span class="eyebrow">Stay a little longer</span><h1>Rooms with a point of view.</h1><p>Easy mornings, considered details, and a place that feels like yours from arrival.</p></div></section>
+<section class="rooms-page"><div class="container">
+<nav class="floor-selector" aria-label="Filter rooms by floor"><span class="floor-selector-label">Choose floor</span><button type="button" class="floor-tab active" data-floor-filter="" aria-pressed="true">All floors</button>{% for floor in range(1,7) %}<button type="button" class="floor-tab" data-floor-filter="{{floor}}" aria-pressed="false">Floor {{floor}} <small>{{ rooms|selectattr('floor','equalto',floor)|list|length }} rooms</small></button>{% endfor %}</nav>
+<div class="filters"><input data-room-search placeholder="Search room name" aria-label="Search rooms"><select data-room-type aria-label="Filter rooms by type"><option value="">Choose a room type</option><option value="type1">All rooms</option><option value="type2">Furniture rooms</option><option value="type3">Classic rooms</option><option value="type5">Double rooms</option><option value="type4">View point rooms</option></select><select data-room-capacity><option value="">Any guest count</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option></select><select data-room-price><option value="">Any price</option><option value="7000">Up to ₹7,000</option><option value="10000">Up to ₹10,000</option><option value="15000">Up to ₹15,000</option></select><select data-room-ac><option value="">AC & non-AC</option><option>AC</option><option>Non-AC</option></select></div>
+<p class="eyebrow" data-result-count>{{rooms|length}} stays found</p>
+{% for floor in range(1,7) %}
+<section class="floor-gallery" data-floor-gallery="{{floor}}" aria-label="Floor {{floor}} rooms">
+  <div class="floor-gallery-heading">
+    <div><span class="eyebrow">Explore the rooms</span><h2>Floor {{floor}}</h2></div>
+  </div>
+  <div class="room-grid floor-room-grid">
+    {% for room in rooms if room.floor == floor %}{% include '_room_card.html' %}{% endfor %}
+  </div>
+</section>
+{% endfor %}
+</div></section>{% endblock %}

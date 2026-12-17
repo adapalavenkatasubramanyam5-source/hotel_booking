@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}My Booking History | Blissful Abodes{% endblock %}
+{% block content %}
+<section class="dashboard guest-dashboard container">
+  <div class="dashboard-title">
+    <div><span class="eyebrow">Your guest space</span><h1>Booking history</h1><p class="guest-account-line">Signed in as {{session.get('user_identity','Guest')}}</p></div>
+    <div class="guest-dashboard-actions"><a class="text-link" href="{{url_for('profile')}}">View profile →</a><a class="btn btn-primary" href="{{url_for('rooms')}}">Plan a stay →</a></div>
+  </div>
+  <div class="stat-grid">
+    {% for title,value in [('Upcoming stays',upcoming),('Nights booked',nights_booked),('Guest since',guest_since),('Reservations',bookings|length)] %}
+    <div class="stat-card"><span>{{title}}</span><strong>{{value}}</strong></div>
+    {% endfor %}
+  </div>
+  <div class="dash-panel">
+    <h2>Your reservations</h2>
+    {% if bookings %}
+    <table><thead><tr><th>Reference</th><th>Room</th><th>Dates</th><th>Persons</th><th>Nights</th><th>Total</th><th>Lead guest</th><th>Email</th><th>Address</th></tr></thead><tbody>
+      {% for stay in bookings %}<tr><td>{{stay.reference}}</td><td>{{stay.room_name}}</td><td>{{stay.check_in}} – {{stay.check_out}}</td><td>{{stay.guests}}</td><td>{{stay.nights}}</td><td>₹{{'{:,}'.format(stay.total)}}</td><td>{{stay.guest_name}}</td><td>{{stay.guest_email}}</td><td>{{stay.guest_address}}</td></tr>{% endfor %}
+    </tbody></table>
+    {% else %}<p>You don’t have any saved reservations yet. Choose a room to make your first booking.</p><a class="btn btn-primary" href="{{url_for('rooms')}}">Browse rooms →</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

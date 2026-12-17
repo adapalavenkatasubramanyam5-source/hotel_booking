@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Guest Sign In | Blissful Abodes{% endblock %}
+{% block content %}
+<section class="login-choice-page"><div class="login-choice-card">
+  <a class="login-back" href="{{url_for('index')}}" aria-label="Back to home"><i class="bi bi-arrow-left"></i></a>
+  <span class="eyebrow">Guest account access</span><h1>Welcome back</h1>
+  <p class="login-intro">Sign in with a one-time code sent to your email or mobile.</p>
+  {% if login_error %}<p class="login-notice" role="alert">{{login_error}}</p>{% endif %}
+  <form class="login-credentials" method="post" action="{{url_for('login')}}">
+    <input type="hidden" name="next" value="{{next_url|default('')}}">
+    <div class="form-group"><label for="login-identity">Email address or mobile number</label><input id="login-identity" name="identity" type="text" autocomplete="username" placeholder="you@example.com or +91 98765 43210" value="{{identity|default('')}}" required></div>
+    <button class="login-option login-submit" type="submit">Send verification code</button>
+  </form>
+  <p class="login-register">New around here? <a href="{{url_for('register',next=next_url|default(''))}}">Create a guest account</a></p>
+  {% if logged_out|default(false) %}<p class="login-notice" role="status">You’ve been signed out.</p>{% endif %}
+</div></section>
+{% endblock %}

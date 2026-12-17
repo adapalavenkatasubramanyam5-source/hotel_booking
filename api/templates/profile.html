@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Guest Profile | Blissful Abodes{% endblock %}
+{% block content %}
+<section class="content-page container">
+  <span class="eyebrow">Guest details</span>
+  <h1>Your profile.</h1>
+  <p>You are signed in as a guest. Profile editing will be available in a later phase.</p>
+  <div class="contact-card">
+    <div class="form-group"><label>Account identifier</label><input class="form-control" value="{{ session.get('user_identity', '') }}" disabled></div>
+    <div class="form-group"><label>Account type</label><input class="form-control" value="Guest" disabled></div>
+    <a class="btn btn-dark" href="{{ url_for('guest_dashboard') }}">View my stays</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{room.name}} | Blissful Abodes{% endblock %}
+{% block content %}
+<section class="detail-layout container">
+  <div class="detail-main">
+    <div class="gallery" data-gallery data-autoplay="true">
+      <img data-gallery-main src="{{room.image}}" alt="{{room.name}}">
+      <div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Previous photo">‹</button><span data-gallery-count>1 / {{room.images|length}}</span><button type="button" data-gallery-next aria-label="Next photo">›</button></div>
+      <div class="gallery-thumbs">
+        {% set labels = room.gallery_labels|default(["Room interior", "Bedroom", "Furniture"]) %}
+        {% for image in room.images %}<button type="button" data-gallery-image="{{image}}" aria-label="{{ labels[loop.index0] }}"><img src="{{image}}" alt="{{ labels[loop.index0] }}"><span class="gallery-thumb-label">{{ labels[loop.index0] }}</span></button>{% endfor %}
+      </div>
+    </div>
+    <div class="room-meta">{{room.category_label}} · Floor {{room.floor}} · Room {{room.room_number}} · {{room.ac}} · {{room.size}} <span>Sleeps up to {{room.capacity}} guests</span></div>
+    <h1>{{room.name}}</h1><p>{{room.description}}</p><h2>Thoughtful details</h2>
+    <div class="feature-list">{% for f in room.facilities %}<span>✓ {{f}}</span>{% endfor %}</div>
+  </div>
+  <aside class="booking-box">
+    <div class="eyebrow">YOUR STAY</div><p class="price">₹{{'{:,}'.format(room.price)}} <small>/ night</small></p>
+    <p>Select your dates and guest count to continue. Guest details are collected on the next step.</p>
+    <form method="get" action="{{url_for('booking',room_id=room.id)}}" data-stay-date-form>
+      <label for="stay-check-in">Check-in</label><input class="form-control" id="stay-check-in" type="date" name="check_in" min="{{today}}" required>
+      <label for="stay-check-out">Check-out</label><input class="form-control" id="stay-check-out" type="date" name="check_out" min="{{today}}" required>
+      <label for="stay-persons">Persons</label><select class="form-control" id="stay-persons" name="guests" required>{% for n in range(2,room.capacity + 1) %}<option value="{{n}}" {% if n == 2 %}selected{% endif %}>{{n}} persons</option>{% endfor %}</select>
+      <button class="btn btn-primary" type="submit">Book Now →</button>
+    </form>
+  </aside>
+</section>
+{% endblock %}

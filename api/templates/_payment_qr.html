@@ -1,0 +1,8 @@
+<section class="payment-qr-panel" aria-label="Payment by QR code" data-payment-qr role="status" tabindex="-1" aria-live="polite" {% if not request_submitted|default(false) %}hidden{% endif %}>
+<div class="payment-qr-heading"><span class="eyebrow">Pay by QR</span><span class="payment-qr-badge">UPI</span></div>
+<a class="payment-qr-link" href="{{url_for('static',filename='images/payment-qr.png')}}" target="_blank" rel="noopener" aria-label="Open original payment QR code">
+<span class="payment-qr-art"><img class="payment-qr-code" src="{{url_for('static',filename='images/payment-qr.png')}}" alt="Payment QR code"><img class="payment-qr-smile" src="{{url_for('static',filename='images/payment-smile.png')}}" alt="" aria-hidden="true"></span>
+</a>
+<p>Tap the QR to open the original code. Confirm the stay amount in your payment app before paying.</p>
+<p class="payment-qr-note">Payment confirmation is not automatic in this project demo.</p>
+</section>

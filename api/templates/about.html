@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Our Story | Blissful Abodes{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">A place with a point of view</span>
+    <h1>Good stays leave room.</h1>
+    <p>Room for the long breakfast, the unplanned swim, and the feeling you found somewhere special.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split-section">
+    <div class="split-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="A calm, sunlit hotel lounge"></div>
+    <div class="split-copy">
+      <span class="eyebrow">A little about us</span>
+      <h2>Hospitality, with a lighter touch.</h2>
+      <p>Blissful Abodes began with a simple idea: a hotel should help you settle into a place, not just sleep in it. Our coastal rooms bring together familiar comforts, thoughtful details, and Goa’s easy beauty.</p>
+      <p>We keep the welcome personal and leave space for you to find your own pace.</p>
+      <a class="btn btn-dark" href="{{ url_for('rooms') }}">Find your stay →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section about-values">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">What matters to us</span><h2>Small details. More room to unwind.</h2><p>A comfortable base makes it easier to enjoy the moments around it.</p></div></div>
+    <div class="experience-grid">
+      <article class="experience-card"><i class="bi bi-sunrise" aria-hidden="true"></i><h3>Time to slow down</h3><p>Easy mornings, unhurried meals, and a little breathing room in the day.</p></article>
+      <article class="experience-card"><i class="bi bi-house-heart" aria-hidden="true"></i><h3>Comfort that feels natural</h3><p>Calm spaces, thoughtful essentials, and details that help you settle in.</p></article>
+      <article class="experience-card"><i class="bi bi-compass" aria-hidden="true"></i><h3>A sense of place</h3><p>Local recommendations make it easier to see Goa beyond your room.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section about-local">
+  <span class="eyebrow">Goa, at your pace</span>
+  <blockquote>Start with the coast. Follow your curiosity through Panaji and Old Goa.</blockquote>
+  <a class="btn btn-outline" href="{{ url_for('index') }}#nearby-goa">Explore nearby places →</a>
+</section>
+
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <div><span class="eyebrow">Your coast is calling</span><h2>Let's make a little room for you.</h2></div>
+    <a class="btn btn-primary" href="{{ url_for('rooms') }}">Browse our stays →</a>
+  </div>
+</section>
+{% endblock %}

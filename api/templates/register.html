@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Create Guest Account | Blissful Abodes{% endblock %}
+{% block content %}
+<section class="auth-wrap auth-image-page">
+  <div class="auth-art"><div class="auth-art-copy"><span class="eyebrow">Make yourself at home</span><h2>A little more room for good things.</h2></div></div>
+  <div class="auth-panel"><form class="auth-form" method="post" action="{{url_for('register')}}">
+    <input type="hidden" name="next" value="{{next_url|default('')}}">
+    <span class="eyebrow">Guest account</span><h1>Let's get acquainted.</h1><p>Create your guest account. We’ll email a one-time code to verify your address.</p>
+    {% if error %}<p class="booking-error" role="alert">{{error}}</p>{% endif %}
+    <div class="form-group"><label for="signup-name">Full name</label><input id="signup-name" name="full_name" required autocomplete="name" value="{{full_name|default('')}}"></div>
+    <div class="form-group"><label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" required autocomplete="email" value="{{email|default('')}}"></div>
+    <div class="form-group"><label for="signup-mobile">Phone number</label><input id="signup-mobile" name="mobile" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" value="{{mobile|default('')}}"></div>
+    <button class="btn btn-dark" type="submit">Send email verification code →</button><p>Already have an account? <a href="{{url_for('login',next=next_url|default(''))}}">Sign in with OTP</a></p>
+  </form></div>
+</section>
+{% endblock %}
